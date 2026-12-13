@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Absensi Harian Siswa & Guru · MAN 3 Kota Makassar</title>
+<link rel="icon" href="Logo Lingkaran MAN 3.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:wght@500&family=Noto+Sans+Buginese&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="login.css">
+<link rel="stylesheet" href="masuk.css">
+<link rel="stylesheet" href="foto.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 11V8a4 4 0 018 0v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="pinisi" viewBox="0 0 64 40"><path d="M4 29h56l-7 8H12z" fill="currentColor"/><path d="M31 3v23H15z" fill="currentColor"/><path d="M34 7v19h17z" fill="currentColor"/><path d="M31 3l6 2-6 2z" fill="currentColor"/></symbol>
+</svg>
+
+<section class="login" id="login" hidden>
+  <img src="Background login.png" alt="" class="home__bg" onerror="this.style.display='none'">
+  <div class="home__blur"></div>
+  <div class="lcard">
+
+    <div class="lhero">
+      <img class="logo-belakang" src="BACK LOGIN.png" alt="Logo MAN 3 Kota Makassar">
+      <img class="foto-kepala" src="BG login hapus (2).png" alt="Kepala MAN 3 Kota Makassar">
+    </div>
+
+    <div class="lhead">
+      <h1>SapaTiga</h1>
+      <div class="pemisah"><span class="nilai lontara" lang="bug">ᨆᨄᨒᨛᨈᨘ · ᨔᨗᨄᨀᨈᨕᨘ · ᨑᨛᨔᨚᨄ ᨈᨛᨆᨂᨗᨂᨗ</span></div>
+      <p>SapaTiga, sapaan hangat dari Makassar untuk MAN 3 Kota Makassar</p>
+    </div>
+
+    <form id="lf" class="join__form mform" novalidate style="max-width:none">
+      <label>Nama pengguna<span class="field"><svg class="i"><use href="#user"/></svg><input class="join__input" id="lu" autocomplete="username" autocapitalize="none" spellcheck="false"></span></label>
+      <label>Kata sandi<span class="field"><svg class="i"><use href="#lock"/></svg><input class="join__input" id="lp" type="password" autocomplete="current-password"></span></label>
+      <label class="chk"><input type="checkbox" id="lshow"> Tampilkan kata sandi</label>
+      <p class="lerr" id="lerr" role="alert"></p>
+      <button class="button shine" type="submit" aria-label="Masuk &amp; Sapa" title="Masuk &amp; Sapa">
+        <span class="btn-in">Masuk &amp; Sapa</span>
+        <svg class="btn-spin" viewBox="0 0 50 50" aria-hidden="true"><circle cx="25" cy="25" r="20"/></svg>
+        <svg class="btn-cek" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+      </button>
+    </form>
+
+    <p class="lfoot">© QR CODE ABSENSI · MAN 3 Kota Makassar</p>
+  </div>
+</section>
+
+<div id="app" hidden>
+<video id="bgv" autoplay muted loop playsinline preload="auto"><source src="1212 (1).mp4" type="video/mp4"></video>
+<div id="bgv-shade"></div>
+<button id="btnSuara" type="button">Nyalakan suara</button>
+<div class="glow" style="left:-120px;top:30%;width:460px;height:460px;background:radial-gradient(circle,rgba(47,168,74,.32),transparent 65%)"></div>
+<div class="glow" style="right:-120px;top:4%;width:440px;height:440px;background:radial-gradient(circle,rgba(42,151,240,.26),transparent 65%)"></div>
+
+<header>
+  <div id="isl">
+    <div class="il ia"><span class="dt"></span><span id="it">Absensi harian</span></div>
+    <div class="il ib">
+      <div class="av" id="iav" style="width:40px;height:40px;font-size:16px"></div>
+      <div class="im"><div id="in"></div><div id="is"></div></div>
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#9be8b4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg>
+    </div>
+  </div>
+  <div class="ttl">
+    <div class="brand">
+      <div class="lg"><img src="Logo Lingkaran MAN 3.png" alt="Logo MAN 3 Kota Makassar" onerror="this.parentNode.style.display='none'"></div>
+      <div class="inst">Madrasah Aliyah Negeri 3<br>Kota Makassar</div>
+    </div>
+    <h1 class="serif" id="judul">Absensi Siswa & Guru</h1>
+    <p id="tgl"></p>
+  </div>
+</header>
+
+<main id="v-menu" hidden>
+  <section class="glass card" style="text-align:center">
+    <h2 class="serif" style="font-size:26px;line-height:1.25">Selamat datang, <span id="sapa"></span></h2>
+    <p style="color:var(--mut);font-size:14px;margin:10px 0 4px">Pilih absensi, lalu tampilan yang akan dibuka.</p>
+    <label for="menuKeg" style="text-align:left">Absensi</label>
+    <select id="menuKeg"><option value="">Absen harian (masuk madrasah)</option></select>
+    <p id="menuInfo" style="font-size:12px;color:var(--mut);text-align:left;line-height:1.5;margin:8px 0 18px;min-height:8px"></p>
+    <a class="btn" id="menuLayar" href="?mode=layar" style="display:block;text-decoration:none;margin-bottom:12px">Buka layar QR</a>
+    <a class="btn" id="menuManual" href="?mode=manual" style="display:block;text-decoration:none">Input manual</a>
+    <a class="btn" id="menuWajah" href="?mode=wajah" style="display:block;text-decoration:none;margin-top:12px" hidden>Kelola wajah (admin)</a>
+  </section>
+</main>
+
+<main id="v-layar" hidden>
+  <section class="glass card">
+    <div class="lbl">Scan untuk absen</div>
+    <div class="qt"><svg id="qr" viewBox="0 0 10 10" aria-label="Kode QR kehadiran"></svg></div>
+    <div style="font-size:13px;color:var(--mut);text-align:center;margin:12px 0 7px">Buka kamera HP, arahkan ke kode ini</div>
+    <div style="font-size:13px;text-align:center;margin-bottom:7px">Kode berganti dalam <span id="cl" class="gold" style="font-weight:500">0:00</span></div>
+    <div class="bar"><i id="cbar" style="width:100%;transition:width 1s linear"></i></div>
+    <div style="margin-top:22px;text-align:center">
+      <div id="tot" class="serif gold" style="font-size:54px;line-height:1">0</div>
+      <div id="totk" style="font-size:13px;color:var(--mut);margin-top:6px">hadir</div>
+    </div>
+  </section>
+  <section class="glass card" style="min-width:0"><div class="lbl">Baru saja absen</div><div id="ls"></div></section>
+  <section class="glass card c3" style="min-width:0"><div class="lbl">Kehadiran per kelas</div><div id="katList"></div></section>
+</main>
+
+<main id="v-wajah" hidden>
+  <section class="glass card">
+    <div class="tabs" role="tablist">
+      <button class="tab on" type="button" data-t="daftar" role="tab">Daftarkan wajah</button>
+      <button class="tab" type="button" data-t="periksa" role="tab">Periksa kehadiran</button>
+    </div>
+    <div id="t-daftar">
+      <p class="ket kiri">Ambil satu foto acuan untuk setiap siswa dan guru. Foto absen harian akan dicocokkan otomatis dengan foto ini.</p>
+      <label for="wKat">Peran</label><select id="wKat"></select>
+      <label for="wKel">Kelas / jabatan</label><select id="wKel"><option value="">Pilih peran dulu</option></select>
+      <div id="wProg" class="prog"></div>
+      <div id="wList"></div>
+    </div>
+    <div id="t-periksa" hidden>
+      <label for="wFil">Tampilkan</label>
+      <select id="wFil"><option value="perlu">Perlu diperiksa</option><option value="semua">Semua yang absen hari ini</option></select>
+      <div id="pList"></div>
+    </div>
+    <input type="file" id="wFile" accept="image/*" capture="user" hidden>
+  </section>
+</main>
+
+<main id="v-hp" hidden>
+  <section class="glass card" id="form">
+    <div class="lbl" id="evt">Absen hari ini</div>
+    <h2 class="serif" style="font-size:26px;line-height:1.2">Isi kehadiran</h2>
+    <label for="selKat">Saya seorang</label>
+    <select id="selKat"><option value="">Memuat…</option></select>
+    <div id="instWrap"></div>
+    <div id="namaWrap"></div>
+    <div id="fotoWrap" hidden>
+      <label>Foto wajah</label>
+      <div class="cam"><video id="cam" autoplay muted playsinline></video><img id="snap" alt="Foto wajah" hidden><div class="oval" id="oval"></div></div>
+      <p class="ket" id="fotoKet">Posisikan wajah di dalam lingkaran, lalu ambil foto.</p>
+      <button class="btn2" id="btnFoto" type="button">Ambil foto</button>
+    </div>
+    <div id="err"></div>
+    <button class="btn" id="go">Absen sekarang</button>
+  </section>
+  <section class="glass card" id="done" hidden style="text-align:center">
+    <div id="ck"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#9be8b4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <div class="serif" style="font-size:26px">Absen tercatat</div>
+    <div id="dn" class="serif gold" style="font-size:22px;margin-top:6px"></div>
+    <div id="dj" style="font-size:14px;color:var(--mut);margin-top:10px"></div>
+    <div style="font-size:13px;color:var(--mut);margin-top:22px">Halaman ini boleh ditutup.</div>
+  </section>
+</main>
+
+<div class="ft">
+  <div>Disiplin kecil setiap pagi, dampak besar untuk madrasah.</div>
+  <div>MAN 3 Kota Makassar · Kantor Kementerian Agama Kota Makassar</div>
+  <div id="akun" hidden style="margin-top:14px;display:flex;justify-content:center;align-items:center;gap:12px">
+    <span id="who"></span><button class="out" id="btnKeluar" type="button">Keluar</button>
+  </div>
+</div>
+</div>
+<script src="wajah.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+/* ===== Tombol "Masuk & Sapa": mengecil jadi lingkaran, berputar, lalu centang ===== */
+.button.shine{
+  width:100%;height:3rem;padding:0 1.4rem;justify-self:center;
+  transition:width .45s cubic-bezier(.4,0,.2,1),border-radius .45s ease,padding .45s ease,background .3s ease,transform .2s ease;
+}
+.button.shine .btn-in{white-space:nowrap;transition:opacity .2s ease,transform .3s ease}
+
+/* dua ikon kecil di tengah tombol, awalnya tersembunyi */
+.btn-spin,.btn-cek{
+  position:absolute;inset:0;margin:auto;width:1.7rem;height:1.7rem;
+  opacity:0;pointer-events:none;transition:opacity .25s ease;
+}
+.btn-spin{animation:putar .8s linear infinite}
+.btn-spin circle{fill:none;stroke:#c5d92d;stroke-width:4;stroke-linecap:round;stroke-dasharray:80 120}
+.btn-cek{fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.btn-cek path{stroke-dasharray:24;stroke-dashoffset:24}
+
+/* TAHAP 1: sedang memproses -> jadi lingkaran kecil + berputar */
+.button.shine.proses{width:3rem;padding:0;border-radius:50%;pointer-events:none}
+.button.shine.proses .btn-in{opacity:0;transform:scale(.5)}
+.button.shine.proses .btn-spin{opacity:1;transition-delay:.3s}
+.button.shine.proses::after{display:none}
+
+/* TAHAP 2: berhasil -> putaran hilang, centang tergambar, tombol hijau */
+.button.shine.sukses{background:#2fa84a}
+.button.shine.sukses .btn-spin{opacity:0}
+.button.shine.sukses .btn-cek{opacity:1}
+.button.shine.sukses .btn-cek path{stroke-dashoffset:0;animation:gambar-cek .4s ease .1s backwards}
+
+@keyframes putar{to{transform:rotate(360deg)}}
+@keyframes gambar-cek{from{stroke-dashoffset:24}to{stroke-dashoffset:0}}
